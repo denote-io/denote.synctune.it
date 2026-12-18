@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="How the Denote Web Chrome extension and its local companion handle your data."
+    />
+    <meta name="theme-color" content="#121315" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Denote Web privacy policy | Denote" />
+    <meta
+      property="og:description"
+      content="How the Denote Web Chrome extension and its local companion handle your data."
+    />
+    <meta property="og:url" content="https://denote.synctune.it/privacy" />
+    <meta property="og:image" content="https://denote.synctune.it/assets/social-card.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Denote's sage folded-page outline and D." />
+    <link rel="canonical" href="https://denote.synctune.it/privacy" />
+    <script>
+      (() => {
+        const stored = localStorage.getItem("denote-site-theme");
+        const preference =
+          stored === "light" || stored === "dark" || stored === "system"
+            ? stored
+            : "dark";
+        const theme =
+          preference === "system"
+            ? matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : preference;
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", theme === "dark" ? "#121315" : "#e9e6df");
+      })();
+    </script>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./assets/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Denote Web privacy policy | Denote</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Denote home">
+        <img class="brand__mark brand__mark--dark" src="./assets/symbol-on-dark.svg" alt="" width="36" height="36" />
+        <img class="brand__mark brand__mark--light" src="./assets/symbol-on-light.svg" alt="" width="36" height="36" />
+        <span>Denote</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="./#workflows">Workflows</a>
+        <a href="./#plugins">Plugins</a>
+        <a href="./#download">Download</a>
+        <a href="https://github.com/denote-io/denote">GitHub</a>
+      </nav>
+      <fieldset class="theme-choice" aria-label="Appearance">
+        <legend class="sr-only">Appearance</legend>
+        <button type="button" data-theme-choice="light">Light</button>
+        <button type="button" data-theme-choice="dark">Dark</button>
+        <button type="button" data-theme-choice="system">System</button>
+      </fieldset>
+    </header>
+
+    <main class="policy" id="main">
+      <h1>Denote Web privacy policy</h1>
+      <p>
+        Denote Web is a Chrome extension with a local companion service. It has
+        no servers of its own, no accounts, no analytics and no ads. It does not
+        sell or share data.
+      </p>
+
+      <h2>What it handles</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Data</th>
+            <th scope="col">When</th>
+            <th scope="col">Where it goes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Settings and templates</th>
+            <td>You save them.</td>
+            <td>Chrome's local extension storage on your computer.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pairing token</th>
+            <td>You paste it.</td>
+            <td>Chrome's local extension storage; it lets the extension talk to the companion.</td>
+          </tr>
+          <tr>
+            <th scope="row">Address and title of the current tab</th>
+            <td>The panel is open.</td>
+            <td>Stays in the panel.</td>
+          </tr>
+          <tr>
+            <th scope="row">Video title and channel</th>
+            <td>You open a YouTube video.</td>
+            <td>Requested from YouTube's public oEmbed endpoint.</td>
+          </tr>
+          <tr>
+            <th scope="row">Page or PDF text</th>
+            <td>You press Summarize.</td>
+            <td>Read from the tab, sent to the companion on <code>127.0.0.1</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Transcript</th>
+            <td>You summarize a video.</td>
+            <td>The companion downloads subtitles with <code>yt-dlp</code> from YouTube, or transcribes the audio with the Whisper backend you set up.</td>
+          </tr>
+          <tr>
+            <th scope="row">Summary and note</th>
+            <td>A summary finishes.</td>
+            <td>A Markdown file in the vault folder you chose, on your computer.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Model providers</h2>
+      <p>
+        With a local model (the default), text and summaries do not leave your
+        computer.
+      </p>
+      <p>
+        If you choose a cloud provider in Settings (Claude Code, Codex, Gemini
+        CLI, the Anthropic API or a hosted OpenAI-compatible API), the text to
+        summarize and your template are sent to that provider under your account
+        with them, and their privacy policy applies. The settings say so next to
+        the provider.
+      </p>
+
+      <h2>Permissions</h2>
+      <p>
+        The extension reads a page or PDF only when you press Summarize on it.
+        Access to sites other than YouTube is optional and asked for the first
+        time you need it; you can remove it in <code>chrome://extensions</code>.
+      </p>
+
+      <h2>Limited use</h2>
+      <p>
+        Denote Web's use of information received from Google APIs adheres to the
+        <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store User Data Policy</a>,
+        including the Limited Use requirements.
+      </p>
+
+      <h2>Deleting data</h2>
+      <p>
+        Removing the extension deletes its settings. Deleting
+        <code>~/.config/denote-web</code> removes the companion's configuration.
+        Notes are ordinary files in your vault; delete them as you would any
+        file.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        <a href="https://github.com/denote-io/denote-web/issues">Open an issue</a>
+        in the Denote Web repository.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <img class="brand__mark brand__mark--dark" src="./assets/symbol-on-dark.svg" alt="" width="36" height="36" />
+      <img class="brand__mark brand__mark--light" src="./assets/symbol-on-light.svg" alt="" width="36" height="36" />
+      <p>Denote keeps the document, and your ownership of it, in view.</p>
+      <nav aria-label="Footer navigation">
+        <a href="https://github.com/denote-io/denote/releases">Releases</a>
+        <a href="https://github.com/denote-io/denote/tree/main/docs">Documentation</a>
+        <a href="https://github.com/denote-io/denote/issues/new?template=bug_report.md">Report a bug</a>
+        <a href="./privacy">Denote Web privacy</a>
+        <a href="https://synctune.it">A Synctune project</a>
+      </nav>
+    </footer>
+    <script type="module" src="./theme-choice.js"></script>
+  </body>
+</html>
