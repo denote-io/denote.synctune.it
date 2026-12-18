@@ -50,6 +50,14 @@ A new plugin needs that icon: copy the matching unmodified icon from the
 keeping its license comment, and reuse the plugin's activity-rail icon when it
 has one. `LICENSE-lucide.txt` in that folder carries the required notice.
 
+## Privacy page
+
+`website/privacy.html`, served at
+[denote.synctune.it/privacy](https://denote.synctune.it/privacy), is the privacy
+policy of the [Denote Web](https://github.com/denote-io/denote-web) extension,
+linked from its Chrome Web Store listing. Keep its URL stable and its text the
+same as `docs/privacy.md` in that repository.
+
 ## Design
 
 The site extends Denote's Quiet Workbench rather than introducing a separate
