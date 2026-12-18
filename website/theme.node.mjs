@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { readThemePreference, resolveTheme } from "./theme.js";
+import { nextThemePreference, readThemePreference, resolveTheme } from "./theme.js";
 
 describe("website appearance", () => {
   it("defaults to dark and preserves explicit choices", () => {
@@ -13,5 +13,11 @@ describe("website appearance", () => {
     assert.equal(resolveTheme("system", true), "dark");
     assert.equal(resolveTheme("system", false), "light");
     assert.equal(resolveTheme("light", true), "light");
+  });
+
+  it("cycles through every preference", () => {
+    assert.equal(nextThemePreference("dark"), "light");
+    assert.equal(nextThemePreference("light"), "system");
+    assert.equal(nextThemePreference("system"), "dark");
   });
 });
