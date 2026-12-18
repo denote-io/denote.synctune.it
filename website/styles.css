@@ -563,38 +563,47 @@ h1 {
   gap: 6px;
 }
 
-.unsigned-note {
+.download-note {
   max-width: 820px;
   padding: 12px 14px;
   color: var(--muted);
   background: var(--panel);
-  border: 1px solid color-mix(in srgb, var(--danger) 48%, var(--line));
+  border: 1px solid var(--line);
   border-radius: 5px;
   font-size: 13px;
   line-height: 1.65;
 }
 
-.unsigned-note strong {
+.download-note strong {
   color: var(--ink);
 }
 
-.unsigned-note p {
+.download-note p {
   margin: 0;
 }
 
-.unsigned-note ol {
+.download-note ol {
   margin: 12px 0;
   padding-left: 24px;
 }
 
-.unsigned-note li + li {
+.download-note li + li {
   margin-top: 8px;
 }
 
-.unsigned-note pre {
+.download-note pre {
   margin: 8px 0 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.download-notes {
+  display: grid;
+  gap: 12px;
+}
+
+.unsigned-note {
+  border-color: color-mix(in srgb, var(--danger) 48%, var(--line));
 }
 
 .policy {
