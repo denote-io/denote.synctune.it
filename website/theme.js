@@ -11,6 +11,11 @@ export function resolveTheme(preference, systemDark) {
   return preference === "system" ? (systemDark ? "dark" : "light") : preference;
 }
 
+/** The preference one press of the theme button moves to. */
+export function nextThemePreference(preference) {
+  return { dark: "light", light: "system", system: "dark" }[preference];
+}
+
 export function applyTheme(preference) {
   const media = matchMedia("(prefers-color-scheme: dark)");
   const render = () => {
@@ -19,11 +24,11 @@ export function applyTheme(preference) {
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", theme === "dark" ? "#121315" : "#e9e6df");
-    document.querySelectorAll("[data-theme-choice]").forEach((button) => {
-      button.setAttribute(
-        "aria-pressed",
-        String(button.getAttribute("data-theme-choice") === preference),
-      );
+    document.documentElement.dataset.themePreference = preference;
+    const label = `Theme: ${preference}. Switch to ${nextThemePreference(preference)}`;
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      button.setAttribute("aria-label", label);
+      button.title = label;
     });
   };
   render();

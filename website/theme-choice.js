@@ -1,11 +1,16 @@
-import { applyTheme, readThemePreference, SITE_THEME_KEY } from "./theme.js";
+import {
+  applyTheme,
+  nextThemePreference,
+  readThemePreference,
+  SITE_THEME_KEY,
+} from "./theme.js";
 
-let disposeTheme = applyTheme(readThemePreference());
+let preference = readThemePreference();
+let disposeTheme = applyTheme(preference);
 
-for (const button of document.querySelectorAll("[data-theme-choice]")) {
+for (const button of document.querySelectorAll("[data-theme-toggle]")) {
   button.addEventListener("click", () => {
-    const preference = button.getAttribute("data-theme-choice");
-    if (!["light", "dark", "system"].includes(preference)) return;
+    preference = nextThemePreference(preference);
     localStorage.setItem(SITE_THEME_KEY, preference);
     disposeTheme();
     disposeTheme = applyTheme(preference);
