@@ -45,6 +45,9 @@ export function resolveReleaseDownloads(contract, release) {
 export function detectRecommendedDownload(platform, userAgent, architecture = "") {
   const source = `${platform} ${userAgent}`.toLowerCase();
   const arch = architecture.toLowerCase();
+  // Android reports Linux too, so it goes first. iPhones and iPads have no app yet.
+  if (source.includes("android")) return "android";
+  if (/iphone|ipad|ipod/.test(source)) return null;
   if (source.includes("win")) return "windows-x64";
   if (source.includes("linux")) return "linux-appimage-x64";
   if (source.includes("mac")) {
