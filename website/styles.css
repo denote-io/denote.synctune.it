@@ -247,6 +247,19 @@ h1 {
   font-size: 12px;
 }
 
+.hero__platforms {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.mobile__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 32px 0 0;
+}
+
 .workbench {
   min-width: 0;
   background: var(--rail);
@@ -489,7 +502,7 @@ h1 {
 
 .download-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border: 1px solid var(--line);
   border-radius: 12px 5px 12px 5px;
   overflow: hidden;
@@ -692,8 +705,12 @@ h1 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .download-grid article:nth-child(3) {
+  .download-grid article:nth-child(odd) {
     border-left: 0;
+  }
+
+  .download-grid article:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .download-grid article:nth-child(n + 3) {
@@ -734,7 +751,7 @@ h1 {
   }
 
   .download-grid article + article,
-  .download-grid article:nth-child(3) {
+  .download-grid article:nth-child(odd) {
     border-top: 1px solid var(--line);
     border-left: 0;
   }

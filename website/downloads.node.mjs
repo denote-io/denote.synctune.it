@@ -120,6 +120,17 @@ describe("website downloads", () => {
     );
     assert.equal(detectRecommendedDownload("Unknown", "Synthetic", ""), null);
   });
+
+  it("recommends the Android app on Android phones, not the Linux package", () => {
+    assert.equal(
+      detectRecommendedDownload("Linux armv81", "Mozilla/5.0 (Linux; Android 15; Synthetic)", ""),
+      "android",
+    );
+    assert.equal(
+      detectRecommendedDownload("iPhone", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)", ""),
+      null,
+    );
+  });
 });
 
 function asset(name, repository = "mbianchidev/denote") {
