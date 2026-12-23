@@ -39,7 +39,7 @@ a commit here. Run the **Pages** workflow manually to publish one immediately.
 ## Plugin list
 
 `npm run build` renders the **Plugins** section only from the catalog, grouped by
-Denote's Settings → Plugins categories. Each plugin links to its guide at the
+Denote's Settings → Plugins categories, each collapsed until opened. Each plugin links to its guide at the
 released tag in its plugin repository and to that repository. It excludes only
 the SDK-only Reference plugin and fails on an unknown category, an untrusted
 plugin ID, or a missing or non-static `website/assets/plugins/<id>.svg` icon, so
