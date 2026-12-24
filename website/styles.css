@@ -397,19 +397,49 @@ h1 {
   line-height: 1.65;
 }
 
-.plugin-group + .plugin-group {
-  margin-top: 44px;
+.plugin-group summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  list-style: none;
+}
+
+.plugin-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.plugin-group summary::after {
+  width: 8px;
+  height: 8px;
+  margin: -4px 6px 0 0;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.plugin-group[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.plugin-group summary:hover h3 {
+  color: var(--moss-strong);
 }
 
 .plugin-group h3 {
+  flex: 1;
   margin: 0;
-  padding-bottom: 12px;
-  color: var(--quiet);
-  border-bottom: 1px solid var(--line);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.plugin-group summary span {
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .plugin-ledger article {

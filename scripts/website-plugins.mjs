@@ -73,10 +73,10 @@ export function renderPluginLedger(groups, icons) {
         .map((plugin) => renderPlugin(plugin, requireSafeIcon(icons.get(plugin.id), plugin.id)))
         .join("\n");
       return [
-        `<section class="plugin-group" aria-labelledby="${escapeHtml(headingId)}">`,
-        `<h3 id="${escapeHtml(headingId)}">${escapeHtml(group.label)}</h3>`,
+        `<details class="plugin-group">`,
+        `<summary><h3 id="${escapeHtml(headingId)}">${escapeHtml(group.label)}</h3><span>${group.plugins.length} ${group.plugins.length === 1 ? "plugin" : "plugins"}</span></summary>`,
         articles,
-        "</section>",
+        "</details>",
       ].join("\n");
     })
     .join("\n");

@@ -69,7 +69,8 @@ describe("website plugin ledger", () => {
       new Map([["denote.alpha-tool", `<!-- synthetic -->\n${icon}\n`]]),
     );
 
-    assert.match(html, /<h3 id="plugin-group-code">Code<\/h3>/);
+    assert.match(html, /<h3 id="plugin-group-code">Code<\/h3><span>1 plugin<\/span><\/summary>/);
+    assert.match(html, /<details class="plugin-group">/);
     assert.match(html, /Alpha &lt;b&gt;&quot;tool&quot;&lt;\/b&gt;/);
     assert.match(html, /<p>Use &amp; &lt;script&gt;<\/p>/);
     assert.ok(
