@@ -3,7 +3,9 @@ name: Pages
 on:
   push:
     branches: [main]
+    paths-ignore: ['**/*.md']
   pull_request:
+    paths-ignore: ['**/*.md']
   # Picks up plugin catalog and release contract changes in Denote.
   schedule:
     - cron: "17 5 * * *"
