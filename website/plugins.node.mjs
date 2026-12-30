@@ -1,16 +1,18 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  countPlugins,
+  fillMarkers,
   groupWebsitePlugins,
-  insertPluginLedger,
-  PLUGIN_LEDGER_MARKER,
+  renderCategoryFilter,
   renderPluginLedger,
+  requirePluginAnchors,
 } from "../scripts/website-plugins.mjs";
 
 const icon = '<svg viewBox="0 0 24 24"><path d="M4 12h16" /></svg>';
 
 describe("website plugin ledger", () => {
-  it("groups user-facing plugins by app category order and name", () => {
+  it("groups plugins by app category order and name", () => {
     const groups = groupWebsitePlugins([
       entry("denote.notes", "Notes", "knowledge-management"),
       entry("denote.reference", "Reference", "other"),
@@ -23,8 +25,56 @@ describe("website plugin ledger", () => {
       [
         ["Code", ["denote.alpha", "denote.zeta"]],
         ["Knowledge management", ["denote.notes"]],
+        ["Other", ["denote.reference"]],
       ],
     );
+  });
+
+  it("lists plugins without a release last, as work in progress, until the catalog lists them", () => {
+    const inProgress = [
+      { id: "denote.alpha", name: "Old alpha", category: "code", description: "Synthetic." },
+      { id: "denote.draft", name: "A draft", category: "code", description: "Synthetic." },
+    ];
+    const groups = groupWebsitePlugins([entry("denote.alpha", "Alpha", "code")], { inProgress });
+
+    assert.deepEqual(countPlugins(groups), { total: 2, released: 1, inProgress: 1 });
+    const html = renderPluginLedger(
+      groups,
+      new Map([["denote.alpha", icon], ["denote.draft", icon]]),
+    );
+    const [alpha, draft] = html.split("</article>");
+    assert.match(alpha, /id="alpha"[^>]*data-released="true"/);
+    assert.match(alpha, />v1\.2\.3</);
+    assert.doesNotMatch(alpha, /Work in progress/);
+    assert.match(draft, /id="draft"[^>]*data-released="false"/);
+    assert.match(draft, />Work in progress</);
+    assert.ok(
+      draft.includes('href="https://github.com/denote-io/denote-draft/blob/main/docs/plan.md"'),
+    );
+  });
+
+  it("rejects a plugin listed twice as in progress", () => {
+    const draft = { id: "denote.draft", name: "Draft", category: "code", description: "Synthetic." };
+    assert.throws(() => groupWebsitePlugins([], { inProgress: [draft, draft] }), /more than once/);
+  });
+
+  it("offers every category with its number of plugins", () => {
+    const html = renderCategoryFilter(
+      groupWebsitePlugins([
+        entry("denote.alpha", "Alpha", "code"),
+        entry("denote.beta", "Beta", "code"),
+        entry("denote.notes", "Notes", "knowledge-management"),
+      ]),
+    );
+    assert.match(html, /value="" checked \/><span>All plugins<\/span><span[^>]*>3</);
+    assert.match(html, /value="code" \/><span>Code<\/span><span[^>]*>2</);
+    assert.doesNotMatch(html, /value="security-privacy"/);
+  });
+
+  it("rejects home page links to plugins the directory does not list", () => {
+    const groups = groupWebsitePlugins([entry("denote.alpha", "Alpha", "code")]);
+    requirePluginAnchors('<a href="./plugins#alpha">Alpha</a><a href="./plugins">All</a>', groups);
+    assert.throws(() => requirePluginAnchors('<a href="./plugins#gone">', groups), /unknown plugin gone/);
   });
 
   it("rejects catalog entries the site cannot represent", () => {
@@ -69,21 +119,20 @@ describe("website plugin ledger", () => {
       new Map([["denote.alpha-tool", `<!-- synthetic -->\n${icon}\n`]]),
     );
 
-    assert.match(html, /<h3 id="plugin-group-code">Code<\/h3><span>1 plugin<\/span><\/summary>/);
-    assert.match(html, /<details class="plugin-group">/);
+    assert.match(html, /<h2 id="category-code">Code<\/h2>/);
     assert.match(html, /Alpha &lt;b&gt;&quot;tool&quot;&lt;\/b&gt;/);
     assert.match(html, /<p>Use &amp; &lt;script&gt;<\/p>/);
     assert.ok(
-      html.includes(`<span class="plugin-ledger__icon" aria-hidden="true"><!-- synthetic -->\n${icon}</span>`),
+      html.includes(`<span class="plugin-row__icon" aria-hidden="true"><!-- synthetic -->\n${icon}</span>`),
     );
     assert.ok(
       html.includes(
-        '<h4><a href="https://github.com/denote-io/denote-alpha-tool/blob/v1.2.3/docs/guide.md">',
+        '<h3><a href="https://github.com/denote-io/denote-alpha-tool/blob/v1.2.3/docs/guide.md">',
       ),
     );
     assert.ok(
       html.includes(
-        '<a class="plugin-ledger__repository" href="https://github.com/denote-io/denote-alpha-tool">denote-io/denote-alpha-tool</a>',
+        '<a class="plugin-row__repository" href="https://github.com/denote-io/denote-alpha-tool">denote-io/denote-alpha-tool</a>',
       ),
     );
     assert.match(html, /v1\.2\.3/);
@@ -110,16 +159,13 @@ describe("website plugin ledger", () => {
     }
   });
 
-  it("requires exactly one marker in the page", () => {
+  it("requires exactly one of each marker in the page", () => {
     assert.equal(
-      insertPluginLedger(`<div>${PLUGIN_LEDGER_MARKER}</div>`, "<p>Ledger</p>"),
-      "<div><p>Ledger</p></div>",
+      fillMarkers("<p><!-- one -->/<!-- two --></p>", { one: 1, two: "2" }),
+      "<p>1/2</p>",
     );
-    assert.throws(() => insertPluginLedger("<div></div>", ""), /found 0/);
-    assert.throws(
-      () => insertPluginLedger(PLUGIN_LEDGER_MARKER.repeat(2), ""),
-      /found 2/,
-    );
+    assert.throws(() => fillMarkers("<p></p>", { one: 1 }), /found 0/);
+    assert.throws(() => fillMarkers("<!-- one --><!-- one -->", { one: 1 }), /found 2/);
   });
 });
 

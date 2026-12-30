@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-theme-preference="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Search every Denote plugin: sync, Git, Kanban boards, diagrams, an AI assistant, and more. See what you can install today and what is in progress."
+    />
+    <meta name="theme-color" content="#121315" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Plugins | Denote" />
+    <meta
+      property="og:description"
+      content="Search every Denote plugin: sync, Git, Kanban boards, diagrams, an AI assistant, and more. See what you can install today and what is in progress."
+    />
+    <meta property="og:url" content="https://denote.synctune.it/plugins" />
+    <meta property="og:image" content="https://denote.synctune.it/assets/social-card.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Denote's sage folded-page outline and D." />
+    <link rel="canonical" href="https://denote.synctune.it/plugins" />
+    <script>
+      (() => {
+        const stored = localStorage.getItem("denote-site-theme");
+        const preference =
+          stored === "light" || stored === "dark" || stored === "system"
+            ? stored
+            : "dark";
+        const theme =
+          preference === "system"
+            ? matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : preference;
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.themePreference = preference;
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", theme === "dark" ? "#121315" : "#e9e6df");
+      })();
+    </script>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./assets/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Plugins | Denote</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Denote home">
+        <img class="brand__mark brand__mark--dark" src="./assets/symbol-on-dark.svg" alt="" width="36" height="36" />
+        <img class="brand__mark brand__mark--light" src="./assets/symbol-on-light.svg" alt="" width="36" height="36" />
+        <span>Denote</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="./#workflows">Workflows</a>
+        <a href="./plugins" aria-current="page">Plugins</a>
+        <a href="./#mobile">Phone</a>
+        <a href="./#download">Download</a>
+        <a href="https://github.com/denote-io/denote">GitHub</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme">
+        <!-- sun, moon, monitor: @license lucide-static v1.73.0 - ISC -->
+        <svg data-theme-icon="light" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <svg data-theme-icon="dark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+        </svg>
+        <svg data-theme-icon="system" viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="20" height="14" x="2" y="3" rx="2" />
+          <line x1="8" x2="16" y1="21" y2="21" />
+          <line x1="12" x2="12" y1="17" y2="21" />
+        </svg>
+      </button>
+    </header>
+
+    <main id="main">
+      <div class="directory-intro">
+        <h1>Plugins</h1>
+        <p>
+          <!-- plugin-released-count --> plugins are ready to install from
+          <strong>Settings → Plugins</strong> in Denote on macOS, Windows, and
+          Linux. <!-- plugin-wip-count --> more are marked
+          <strong>Work in progress</strong>: they have a plan and a repository,
+          but nothing to install yet.
+        </p>
+      </div>
+      <div class="directory">
+        <form class="directory__filters" role="search" aria-label="Plugins" data-plugin-filter hidden>
+          <div class="directory__search">
+            <label for="plugin-search">Search plugins</label>
+            <input id="plugin-search" type="search" name="q" placeholder="calendar, pdf, docker" autocomplete="off" />
+          </div>
+          <label class="directory__toggle">
+            <input type="checkbox" name="installable" />
+            <span>Only plugins I can install</span>
+          </label>
+          <fieldset class="directory__categories">
+            <legend>Category</legend>
+            <div class="directory__options">
+              <!-- plugin-categories -->
+            </div>
+          </fieldset>
+        </form>
+        <div class="directory__results">
+          <p class="directory__status" role="status" data-plugin-status><!-- plugin-count --> plugins</p>
+          <div class="directory__empty" data-plugin-empty hidden>
+            <p>Try another word or category, or suggest the plugin you were looking for.</p>
+            <button class="button button--secondary" type="button" data-plugin-clear>Clear filters</button>
+            <a href="https://github.com/denote-io/denote/issues/new">Suggest a plugin</a>
+          </div>
+          <!-- plugin-catalog -->
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <img class="brand__mark brand__mark--dark" src="./assets/symbol-on-dark.svg" alt="" width="36" height="36" />
+      <img class="brand__mark brand__mark--light" src="./assets/symbol-on-light.svg" alt="" width="36" height="36" />
+      <p>Markdown notes in files you own.</p>
+      <nav aria-label="Footer navigation">
+        <a href="./plugins">Plugins</a>
+        <a href="https://github.com/denote-io/denote/releases">Releases</a>
+        <a href="https://github.com/denote-io/denote/tree/main/docs">Documentation</a>
+        <a href="https://github.com/denote-io/denote/issues/new?template=bug_report.md">Report a bug</a>
+        <a href="./website-privacy">Privacy and cookies</a>
+        <a href="./privacy">Denote Web privacy</a>
+        <a href="https://synctune.it">A Synctune project</a>
+      </nav>
+    </footer>
+    <script type="module" src="./plugins.js"></script>
+  </body>
+</html>
