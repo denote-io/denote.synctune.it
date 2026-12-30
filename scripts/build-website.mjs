@@ -1,10 +1,13 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
+  countPlugins,
+  fillMarkers,
   groupWebsitePlugins,
-  insertPluginLedger,
   pluginIconPath,
+  renderCategoryFilter,
   renderPluginLedger,
+  requirePluginAnchors,
 } from "./website-plugins.mjs";
 
 // The plugin catalog and release download contract come from a Denote checkout.
@@ -15,20 +18,34 @@ mkdirSync(destination, { recursive: true });
 cpSync(resolve("website"), destination, { recursive: true });
 cpSync(resolve(denote, "release-assets.json"), resolve(destination, "release-assets.json"));
 
-const groups = groupWebsitePlugins(readJson(resolve(denote, "plugins/catalog.json")));
+const groups = groupWebsitePlugins(
+  readJson(resolve(denote, "plugins/catalog.json")),
+  readJson(resolve("scripts/plugin-directory.json")),
+);
 const icons = new Map();
 for (const plugin of groups.flatMap((group) => group.plugins)) {
   const iconPath = resolve("website", pluginIconPath(plugin));
   if (existsSync(iconPath)) icons.set(plugin.id, readFileSync(iconPath, "utf8"));
 }
-const indexPath = resolve(destination, "index.html");
-writeFileSync(
-  indexPath,
-  insertPluginLedger(readFileSync(indexPath, "utf8"), renderPluginLedger(groups, icons)),
+const counts = countPlugins(groups);
+fillPage("index.html", { "plugin-count": counts.total });
+requirePluginAnchors(readFileSync(resolve(destination, "index.html"), "utf8"), groups);
+fillPage("plugins.html", {
+  "plugin-count": counts.total,
+  "plugin-released-count": counts.released,
+  "plugin-wip-count": counts.inProgress,
+  "plugin-categories": renderCategoryFilter(groups),
+  "plugin-catalog": renderPluginLedger(groups, icons),
+});
+
+console.log(
+  `Built static website with ${counts.total} plugins (${counts.inProgress} in progress) at ${destination}`,
 );
 
-const pluginCount = groups.reduce((total, group) => total + group.plugins.length, 0);
-console.log(`Built static website with ${pluginCount} plugins at ${destination}`);
+function fillPage(name, markers) {
+  const path = resolve(destination, name);
+  writeFileSync(path, fillMarkers(readFileSync(path, "utf8"), markers));
+}
 
 function readJson(path) {
   try {

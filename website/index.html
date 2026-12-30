@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Denote is a local-first Markdown workspace for macOS, Windows, Linux, and Android."
+      content="A local-first Markdown workspace for macOS, Windows, Linux, and Android, with optional plugins for sync, Git, boards, diagrams, and a local AI assistant."
     />
     <meta name="theme-color" content="#121315" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Denote | Your notes stay files" />
     <meta
       property="og:description"
-      content="A local-first Markdown workspace for macOS, Windows, Linux, and Android. Open a folder and write."
+      content="Open a folder and write. Add sync, Git, boards, diagrams, or a local AI assistant when you need them."
     />
     <meta property="og:url" content="https://denote.synctune.it/" />
     <meta property="og:image" content="https://denote.synctune.it/assets/social-card.png" />
@@ -56,8 +56,8 @@
       </a>
       <nav aria-label="Primary navigation">
         <a href="#workflows">Workflows</a>
-        <a href="#plugins">Plugins</a>
-        <a href="#mobile">Mobile</a>
+        <a href="./plugins">Plugins</a>
+        <a href="#mobile">Phone</a>
         <a href="#download">Download</a>
         <a href="https://github.com/denote-io/denote">GitHub</a>
       </nav>
@@ -90,10 +90,10 @@
         <div class="hero__copy">
           <h1 id="hero-title">Your notes.<br />Still files.</h1>
           <p class="hero__lede">
-            Open a folder and write. Denote gives ordinary Markdown files a
-            focused rich editor, local search, panes, history, and optional
-            encryption without moving them into a hosted service or proprietary
-            format.
+            Open a folder and write. Denote edits the Markdown files you already
+            have, searches them on your device, and keeps their history. Turn on
+            plugins for sync, Git, boards, diagrams, or an AI assistant that can
+            run on your own computer.
           </p>
           <div class="hero__actions">
             <a class="button button--primary" href="#download">Download Denote</a>
@@ -109,20 +109,20 @@
           </p>
           <p class="hero__platforms">
             macOS, Windows, and Linux, plus
-            <a href="#mobile">Denote for Android</a> for the notes in your pocket.
+            <a href="#mobile">Android</a>. iPhone and iPad are in alpha.
           </p>
         </div>
 
         <div class="workbench" aria-label="Denote application preview">
           <div class="workbench__path" aria-hidden="true">
-            <span>~/notes</span><span>projects</span><strong>release.md</strong>
+            <span>~/Workshop</span><span>Projects</span><strong>Glider v3.md</strong>
           </div>
           <figure>
             <img
               src="./assets/denote-workspace.webp"
-              alt="Denote showing a Markdown vault, file tree, tabs, and focused editor"
-              width="1707"
-              height="1094"
+              alt="Denote with a note about paper gliders open next to its Kanban board. The note has a tip, a formula, and a table."
+              width="2048"
+              height="1313"
             />
           </figure>
         </div>
@@ -136,7 +136,7 @@
 
       <section class="section workflows" id="workflows" aria-labelledby="workflows-title">
         <div class="section__heading">
-          <h2 id="workflows-title">Write, search and recover your notes.</h2>
+          <h2 id="workflows-title">Write, search, and recover your notes.</h2>
         </div>
         <div class="workflow-list">
           <article>
@@ -144,8 +144,19 @@
             <div>
               <h3>Rich when you want it. Source when you need it.</h3>
               <p>
-                Edit Markdown visually, inspect exact syntax, open regular text
-                and code files, and keep up to four independent panes.
+                Edit tables, callouts, task lists, and images in place, or switch
+                to the exact Markdown. Code files open with syntax highlighting,
+                and PDFs open in ordinary tabs.
+              </p>
+            </div>
+          </article>
+          <article>
+            <code>arrange/</code>
+            <div>
+              <h3>Keep the plan next to the note.</h3>
+              <p>
+                Split the window into up to four panes, name groups of tabs, and
+                switch between vaults. Denote reopens the layout you left.
               </p>
             </div>
           </article>
@@ -154,28 +165,31 @@
             <div>
               <h3>Search the vault without sending it away.</h3>
               <p>
-                Find note contents, filenames, paths, tags, bookmarks, and recent
-                work locally. Follow relative links without giving up portable files.
+                Find text, filenames, paths, tags, and bookmarks. Preview a
+                find-and-replace before it touches your files. When you rename or
+                move a note, Denote updates the links that point to it.
               </p>
             </div>
           </article>
           <article>
             <code>recover/</code>
             <div>
-              <h3>Change files without treating mistakes as permanent.</h3>
+              <h3>Undo a mistake after you saved it.</h3>
               <p>
-                Denote keeps recent revisions, moves deletions to Denote Trash,
-                and refuses to overwrite an edit made by another application.
+                Denote keeps the last ten revisions, moves deleted notes to
+                Denote Trash, and refuses to overwrite an edit made by another
+                application.
               </p>
             </div>
           </article>
           <article>
             <code>protect/</code>
             <div>
-              <h3>Encrypt a vault only when you choose.</h3>
+              <h3>Encrypt a vault, or lock the whole app.</h3>
               <p>
-                Optional vault encryption protects file and revision contents
-                with a password and one-time recovery codes. Paths remain visible.
+                Encryption protects file and revision contents with a password
+                and one-time recovery codes. Paths remain visible. App lock opens
+                with a password, Touch ID, or Windows Hello.
               </p>
             </div>
           </article>
@@ -183,64 +197,136 @@
       </section>
 
       <section class="section plugins" id="plugins" aria-labelledby="plugins-title">
-        <div class="section__heading">
-          <h2 id="plugins-title">Add plugins when you need them.</h2>
-          <p>
-            Plugins are disabled by default, installed only after review, and
-            removed from disk when disabled. Enable them from Settings → Plugins.
-          </p>
+        <div class="plugins__intro">
+          <div class="section__heading">
+            <h2 id="plugins-title">Add plugins when you need them.</h2>
+            <p>
+              Every plugin is off until you turn it on. Denote shows what it may
+              access first, and removes its code when you turn it off.
+            </p>
+          </div>
+          <form class="plugin-search" action="./plugins" role="search">
+            <label for="home-plugin-search">Search <!-- plugin-count --> plugins</label>
+            <div class="plugin-search__field">
+              <input id="home-plugin-search" type="search" name="q" placeholder="calendar, pdf, docker" autocomplete="off" />
+              <button class="button button--primary" type="submit">Search</button>
+            </div>
+            <a href="./plugins">Browse all plugins</a>
+          </form>
         </div>
-        <div class="plugin-ledger">
-          <!-- plugin-catalog -->
+        <div class="plugin-uses">
+          <article>
+            <h3>Ask your notes a question</h3>
+            <p>
+              The <a href="./plugins#ai-assistant">AI assistant</a> answers with
+              links to the notes it used and shows every edit before writing it.
+              Use a model on your computer, or your own provider after you approve
+              what it receives.
+            </p>
+          </article>
+          <article>
+            <h3>Keep your devices in step</h3>
+            <p>
+              <a href="./plugins#sync">Sync</a> encrypts everything before it
+              leaves the device. Pair a phone over your local network, or use a
+              folder, WebDAV, S3, Google Drive, or a Git repository you control.
+            </p>
+          </article>
+          <article>
+            <h3>Plan the work</h3>
+            <p>
+              Move cards on <a href="./plugins#kanban">Kanban boards</a>, write
+              <a href="./plugins#calendar">daily notes</a>, collect
+              <a href="./plugins#task-lists">tasks</a> from the whole vault, set
+              <a href="./plugins#reminders">reminders</a>, and
+              <a href="./plugins#time-tracking">track time</a>.
+            </p>
+          </article>
+          <article>
+            <h3>Draw, calculate, and present</h3>
+            <p>
+              Write <a href="./plugins#mermaid">Mermaid diagrams</a> and
+              <a href="./plugins#math">TeX formulas</a> in a note, or turn it into
+              <a href="./plugins#presentations">slides</a>.
+            </p>
+          </article>
+          <article>
+            <h3>Work on the code too</h3>
+            <p>
+              Commit with <a href="./plugins#git">Git</a>, open a
+              <a href="./plugins#terminal">Ghostty terminal</a>, and use your
+              <a href="./plugins#code-intelligence">language servers</a>,
+              <a href="./plugins#linter">linters</a>, and
+              <a href="./plugins#compiler">compilers</a>.
+            </p>
+          </article>
+          <article>
+            <h3>Talk first, tidy up later</h3>
+            <p>
+              Record <a href="./plugins#speech">voice notes</a> and transcribe
+              them on your computer.
+              <a href="./plugins#text-sorter">Text Sorter</a> files a pile of short
+              texts by topic, without AI or a network.
+            </p>
+          </article>
         </div>
       </section>
 
       <section class="section mobile" id="mobile" aria-labelledby="mobile-title">
         <div class="section__heading">
-          <h2 id="mobile-title">Take the vault with you.</h2>
+          <h2 id="mobile-title">On your phone and in your browser.</h2>
           <p>
-            Denote for Android keeps your vaults on the phone as the same
-            Markdown files, and syncs them with Denote on your computer.
-            Early version: Android 11 or newer, no plugins, and no iOS app yet.
+            The phone apps keep the same Markdown files on the device and sync
+            them with Denote on your computer. They have no plugins yet.
           </p>
         </div>
         <div class="workflow-list">
           <article>
-            <code>read/</code>
+            <code>android/</code>
             <div>
-              <h3>Notes open rendered. Tap Edit to change the Markdown.</h3>
+              <h3>Denote for Android</h3>
               <p>
-                Browse folders, search a vault, create and rename notes, and add a
-                line to today's daily note in two taps. Edits save as you type.
+                Read, search, and edit your vaults, and add a line to today's
+                note in two taps. Scan a QR code to pair with your computer. Notes
+                you edit offline sync when the connection returns. Needs Android
+                11 or newer.
+              </p>
+              <p class="workflow-list__links">
+                <a href="https://github.com/denote-io/denote-android/releases/latest">Download the APK</a>
+                <a href="https://github.com/denote-io/denote-android">Source and guide</a>
               </p>
             </div>
           </article>
           <article>
-            <code>sync/</code>
+            <code>ios/</code>
             <div>
-              <h3>Pair with your computer by scanning a QR code.</h3>
+              <h3>Denote for iOS <span class="tag">Work in progress</span></h3>
               <p>
-                Show the code in Denote's Sync panel and scan it. Or join the same
-                WebDAV or S3 storage your computer uses. Everything is end-to-end
-                encrypted on the device before it leaves.
+                The same app for iPhone and iPad, in alpha. It is not on the App
+                Store: you sign and install it yourself, and so far it is tested
+                only in the iOS Simulator.
+              </p>
+              <p class="workflow-list__links">
+                <a href="https://github.com/denote-io/denote-ios">Source and install steps</a>
               </p>
             </div>
           </article>
           <article>
-            <code>offline/</code>
+            <code>chrome/</code>
             <div>
-              <h3>Write without a connection.</h3>
+              <h3>Denote Web</h3>
               <p>
-                Notes live on the phone. Offline edits are sent the next time
-                Android reports a connection, even with the app closed.
+                A Chrome extension that summarizes a video, web page, or PDF and
+                saves the summary in your vault as Markdown. It uses a local model
+                by default. It is not on the Chrome Web Store yet, so you install
+                it in developer mode.
+              </p>
+              <p class="workflow-list__links">
+                <a href="https://github.com/denote-io/denote-web">Source and install steps</a>
               </p>
             </div>
           </article>
         </div>
-        <p class="mobile__actions">
-          <a class="button button--primary" href="https://github.com/denote-io/denote-android/releases/latest">Download the APK</a>
-          <a class="button button--secondary" href="https://github.com/denote-io/denote-android">Source and guide</a>
-        </p>
       </section>
 
       <section class="section downloads" id="download" aria-labelledby="download-title">
@@ -336,6 +422,7 @@
       <img class="brand__mark brand__mark--light" src="./assets/symbol-on-light.svg" alt="" width="36" height="36" />
       <p>Markdown notes in files you own.</p>
       <nav aria-label="Footer navigation">
+        <a href="./plugins">Plugins</a>
         <a href="https://github.com/denote-io/denote/releases">Releases</a>
         <a href="https://github.com/denote-io/denote/tree/main/docs">Documentation</a>
         <a href="https://github.com/denote-io/denote/issues/new?template=bug_report.md">Report a bug</a>
