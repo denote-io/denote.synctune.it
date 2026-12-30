@@ -16,7 +16,9 @@ const destination = resolve("dist/website");
 rmSync(destination, { recursive: true, force: true });
 mkdirSync(destination, { recursive: true });
 cpSync(resolve("website"), destination, { recursive: true });
-cpSync(resolve(denote, "release-assets.json"), resolve(destination, "release-assets.json"));
+for (const name of ["release-assets.json", "latest-release.json"]) {
+  cpSync(resolve(denote, name), resolve(destination, name));
+}
 
 const groups = groupWebsitePlugins(
   readJson(resolve(denote, "plugins/catalog.json")),

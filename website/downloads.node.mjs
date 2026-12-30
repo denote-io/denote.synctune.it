@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { detectRecommendedDownload, resolveReleaseDownloads } from "./downloads.js";
+import { detectRecommendedDownload, loadReleaseDownloads, resolveReleaseDownloads } from "./downloads.js";
 
 const contract = {
   schemaVersion: 1,
@@ -107,6 +107,32 @@ describe("website downloads", () => {
         }),
       /Windows is unavailable/,
     );
+  });
+
+  it("falls back to the saved release when GitHub refuses or answers incompletely", async (t) => {
+    t.mock.method(console, "warn", () => {});
+    const release = (version, names) => ({
+      tag_name: `v${version}`,
+      draft: false,
+      prerelease: false,
+      assets: names.map((name) => ({
+        name,
+        browser_download_url: `https://github.com/denote-io/denote/releases/download/v${version}/${name}`,
+      })),
+    });
+    const complete = (version) =>
+      release(version, [`Denote_${version}_aarch64.dmg`, `Denote_${version}_x64-setup.exe`]);
+    const load = (github, saved = complete("1.2.3")) =>
+      loadReleaseDownloads(async (url) => {
+        const body = url.includes("api.github.com") ? github : url.includes("latest-release") ? saved : contract;
+        return { ok: body !== null, status: body ? 200 : 403, json: async () => body };
+      });
+    const summary = ({ version, saved }) => ({ version, saved });
+
+    assert.deepEqual(summary(await load(complete("1.2.4"))), { version: "1.2.4", saved: false });
+    assert.deepEqual(summary(await load(null)), { version: "1.2.3", saved: true });
+    assert.deepEqual(summary(await load(release("1.2.4", []))), { version: "1.2.3", saved: true });
+    await assert.rejects(load(null, null), /latest-release\.json answered 403/);
   });
 
   it("recommends without hiding explicit platform choices", () => {
