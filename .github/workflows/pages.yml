@@ -6,7 +6,7 @@ on:
     paths-ignore: ['**/*.md']
   pull_request:
     paths-ignore: ['**/*.md']
-  # Picks up plugin catalog and release contract changes in Denote.
+  # Picks up plugin catalog, release contract, and release changes in Denote.
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
@@ -38,6 +38,8 @@ jobs:
 
       - name: Fetch the Denote plugin catalog and release contract
         run: npm run fetch:denote
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Build static website
         run: npm run build

@@ -42,6 +42,33 @@ export function resolveReleaseDownloads(contract, release) {
   return { tag: release.tag_name, version, downloads, releasesUrl: release.html_url ?? RELEASES_URL };
 }
 
+/**
+ * Resolves downloads from GitHub's latest release. GitHub limits requests per IP
+ * address, so a refused or incomplete answer falls back to the release saved
+ * when the site was built.
+ */
+export async function loadReleaseDownloads(request = fetch) {
+  const contract = await readJson(request, "./release-assets.json", { cache: "no-store" });
+  try {
+    const release = await readJson(
+      request,
+      "https://api.github.com/repos/denote-io/denote/releases/latest",
+      { headers: { Accept: "application/vnd.github+json" } },
+    );
+    return { ...resolveReleaseDownloads(contract, release), saved: false };
+  } catch (error) {
+    console.warn("Using the release saved with the site:", error);
+    const release = await readJson(request, "./latest-release.json", { cache: "no-store" });
+    return { ...resolveReleaseDownloads(contract, release), saved: true };
+  }
+}
+
+async function readJson(request, url, options) {
+  const response = await request(url, options);
+  if (!response.ok) throw new Error(`${url} answered ${response.status}.`);
+  return response.json();
+}
+
 export function detectRecommendedDownload(platform, userAgent, architecture = "") {
   const source = `${platform} ${userAgent}`.toLowerCase();
   const arch = architecture.toLowerCase();

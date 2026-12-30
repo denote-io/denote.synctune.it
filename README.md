@@ -20,13 +20,18 @@ run `node --test --watch website/*.node.mjs`.
 
 ## Inputs from Denote
 
-The site reads two files from the Denote repository's `main` branch:
+The site reads two files from the Denote repository's `main` branch, and its
+latest release:
 
 - `plugins/catalog.json` renders the plugins page and the plugin counts at build
   time.
 - `release-assets.json` is the download contract. It is copied into the site,
   and `site.js` combines it with the latest GitHub release to resolve platform
   downloads in the browser.
+- The latest release is saved as `latest-release.json`. GitHub's API allows few
+  requests per IP address, so `site.js` uses this copy when a visitor's request
+  is refused. Set `GITHUB_TOKEN` for `npm run fetch:denote` if your own address
+  is over the limit.
 
 `npm run fetch:denote` clones them into ignored `.denote/` with Git, which
 follows GitHub's repository-transfer redirects. It tries `denote-io/denote`

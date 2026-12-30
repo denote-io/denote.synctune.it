@@ -1,4 +1,4 @@
-import { detectRecommendedDownload, resolveReleaseDownloads } from "./downloads.js";
+import { detectRecommendedDownload, loadReleaseDownloads } from "./downloads.js";
 import "./theme-choice.js";
 
 const RELEASES_URL = "https://github.com/denote-io/denote/releases";
@@ -8,19 +8,7 @@ void loadDownloads();
 async function loadDownloads() {
   const status = document.querySelector("#download-status");
   try {
-    const [contractResponse, releaseResponse] = await Promise.all([
-      fetch("./release-assets.json", { cache: "no-store" }),
-      fetch("https://api.github.com/repos/denote-io/denote/releases/latest", {
-        headers: { Accept: "application/vnd.github+json" },
-      }),
-    ]);
-    if (!contractResponse.ok || !releaseResponse.ok) {
-      throw new Error("Release metadata could not be loaded.");
-    }
-    const result = resolveReleaseDownloads(
-      await contractResponse.json(),
-      await releaseResponse.json(),
-    );
+    const result = await loadReleaseDownloads();
     for (const [id, download] of Object.entries(result.downloads)) {
       const link = document.querySelector(`[data-download-id="${id}"]`);
       if (!link) continue;
@@ -43,19 +31,21 @@ async function loadDownloads() {
         .querySelector(`[data-download-card="${recommended}"]`)
         ?.setAttribute("data-recommended", "true");
     }
-    status.textContent = `Latest stable release: Denote ${result.version}.`;
+    if (result.saved) {
+      status.replaceChildren(`Denote ${result.version}. Check `, releasesLink("GitHub Releases"), " for a newer version.");
+    } else {
+      status.textContent = `Latest stable release: Denote ${result.version}.`;
+    }
   } catch (error) {
     status.setAttribute("role", "alert");
-    status.innerHTML = "";
-    status.append(
-      document.createTextNode(
-        "The expected release packages are unavailable right now. ",
-      ),
-      Object.assign(document.createElement("a"), {
-        href: RELEASES_URL,
-        textContent: "Open GitHub Releases.",
-      }),
+    status.replaceChildren(
+      "The expected release packages are unavailable right now. ",
+      releasesLink("Open GitHub Releases."),
     );
     console.error("Unable to resolve Denote downloads:", error);
   }
+}
+
+function releasesLink(text) {
+  return Object.assign(document.createElement("a"), { href: RELEASES_URL, textContent: text });
 }
